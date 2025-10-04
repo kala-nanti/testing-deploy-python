@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}Daftar Absensi{% endblock %}
+
+{% block content %}
+<div class="card-container shadow-lg">
+    <div class="card-header">
+        <h2>Daftar Kehadiran</h2>
+        <!-- Tombol ini sekarang mengarah ke halaman tambah data -->
+        <a href="{{ url_for('add') }}" class="btn btn-primary-custom add-button">
+            <i class="fa-solid fa-plus"></i> Tambah Data
+        </a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table-custom">
+            <thead>
+                <tr>
+                    <th>Nama</th>
+                    <th>NIM</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Loop untuk menampilkan setiap data absensi -->
+                {% for a in absensi %}
+                <tr>
+                    <td data-label="Nama">{{ a.nama }}</td>
+                    <td data-label="NIM">{{ a.nim }}</td>
+                    <td data-label="Status">
+                        <!-- Badge status akan berubah warna sesuai kondisi -->
+                        <span class="status-badge status-{{ a.status | lower }}">{{ a.status }}</span>
+                    </td>
+                    <td data-label="Aksi">
+                        <a href="{{ url_for('edit', id=a.id) }}" class="btn-action btn-edit">
+                            <i class="fa-solid fa-pencil"></i> Edit
+                        </a>
+                        <a href="{{ url_for('delete', id=a.id) }}" class="btn-action btn-delete"
+                           onclick="return confirm('Apakah Anda yakin ingin menghapus data ini?')">
+                            <i class="fa-solid fa-trash-can"></i> Hapus
+                        </a>
+                    </td>
+                </tr>
+                <!-- Pesan jika tidak ada data sama sekali -->
+                {% else %}
+                <tr>
+                    <td colspan="4" style="text-align: center; padding: 20px;">
+                        Belum ada data absensi. Silakan klik "Tambah Data".
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
